@@ -163,7 +163,7 @@ linux-for-cloud-devops/
 
 ## License
 
-Original project-owned source code, scripts, documentation, diagrams, examples, and interactive learning materials in this repository are licensed under the **MIT License**. See [`LICENSE`](`LICENSE`) for the complete terms.
+Original project-owned source code, scripts, documentation, diagrams, examples, and interactive learning materials in this repository are licensed under the **MIT License**. See [LICENSE](LICENSE) for the complete terms.
 
 Copyright © 2026 **Darsh Soam**.
 
