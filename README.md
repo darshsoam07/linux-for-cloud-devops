@@ -161,6 +161,22 @@ linux-for-cloud-devops/
 
 ---
 
-## License Status
+## License
 
-No `LICENSE` file is included in this repository yet. Before publishing publicly on GitHub (`darshsoam07/linux-for-cloud-devops`), select and add an explicit license file (for example, MIT for code/scripts and CC-BY-SA-4.0 or MIT for educational documentation).
+Original project-owned source code, scripts, documentation, diagrams, examples, and interactive learning materials in this repository are licensed under the **MIT License**. See [`LICENSE`](`LICENSE`) for the complete terms.
+
+Copyright © 2026 **Darsh Soam**.
+
+Third-party components, assets, trademarks, and other materials remain subject to their respective copyright notices and licence terms. The MIT licence in this repository does not relicense material that the project does not own or have authority to license. Where a separate notice applies, follow that notice.
+
+## Developer
+
+**Darsh Soam**
+
+- GitHub: [@darshsoam07](https://github.com/darshsoam07)
+- LinkedIn: [Darsh Soam](https://www.linkedin.com/in/darshsoam/)
+- Portfolio: [Darsh Soam](https://darshsoam.vercel.app/)
+
+---
+
+*Built to make Linux systems knowledge practical, visual, and useful for Cloud, DevOps, and SRE engineering.*
