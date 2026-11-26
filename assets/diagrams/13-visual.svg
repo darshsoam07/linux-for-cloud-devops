@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 620" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Cron Scheduling, 5-Field Syntax, Minimal Environment &amp; Timers</title>
+  <desc id="desc">Crontab field ranges, minimal cron execution environment pitfalls, flock overlap prevention, and systemd timer comparison.</desc>
+  <defs><marker id="arr-334155" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker><marker id="arr-1d4ed8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/></marker><marker id="arr-059669" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/></marker><marker id="arr-d97706" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/></marker><marker id="arr-6d28d9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6d28d9"/></marker><marker id="arr-64748b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/></marker><marker id="arr-0f172a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/></marker></defs>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <text x="570.0" y="38" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Module 13: Cron Syntax, Minimal Environment &amp; Reliable Scheduling</text>
+  <text x="570.0" y="62" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#475569">Why a script that succeeds in your interactive shell often fails inside crond</text>
+  <rect x="36" y="86" width="1068" height="178" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="114" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">5-Field Crontab Anatomy (Example:  15 2 * * 1-5 /usr/local/bin/backup.sh &gt;&gt; /var/log/backup.log 2&gt;&amp;1)</text>
+  <rect x="56" y="134" width="188" height="112" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="150.0" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Minute (15)</text>
+  <text x="150.0" y="178" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Range: 0 - 59</text>
+  <text x="150.0" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">*/5 = every 5m</text>
+  <rect x="262" y="134" width="188" height="112" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="356.0" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Hour (2)</text>
+  <text x="356.0" y="178" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Range: 0 - 23</text>
+  <text x="356.0" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">24-hr host TZ!</text>
+  <rect x="468" y="134" width="188" height="112" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="562.0" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Day of Month (*)</text>
+  <text x="562.0" y="178" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Range: 1 - 31</text>
+  <text x="562.0" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">OR with DoW!</text>
+  <rect x="674" y="134" width="188" height="112" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="768.0" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Month (*)</text>
+  <text x="768.0" y="178" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Range: 1 - 12</text>
+  <text x="768.0" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">or jan-dec</text>
+  <rect x="880" y="134" width="188" height="112" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="974.0" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Day of Week (1-5)</text>
+  <text x="974.0" y="178" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Range: 0 - 7</text>
+  <text x="974.0" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">0 &amp; 7 = Sun</text>
+  <rect x="36" y="284" width="520" height="286" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="56" y="312" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#991b1b">Common Cron Failure Root Causes</text>
+  <rect x="56" y="330" width="480" height="108" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="70" y="354" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#991b1b">1. Minimal Environment (Not Your ~/.bashrc!)</text>
+  <text x="70" y="374" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">crond typically sets minimal PATH=/usr/bin:/bin and /bin/sh.</text>
+  <text x="70" y="391" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Fix: Use absolute paths (/usr/local/bin/tool) or set PATH= in crontab,</text>
+  <text x="70" y="408" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">and test in a minimal env: env -i HOME=&quot;$HOME&quot; PATH=/usr/bin:/bin /bin/sh -c ...</text>
+  <rect x="56" y="450" width="480" height="102" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="70" y="474" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">2. Silent Errors, Overlap &amp; Day-of-Month/Week Trap</text>
+  <text x="70" y="494" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Unredirected output may mail locally or vanish; log stdout+stderr.</text>
+  <text x="70" y="511" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Slow job overlaps next run -&gt; wrap with flock -n /run/job.lock.</text>
+  <text x="70" y="528" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Specifying BOTH DoM and DoW runs when EITHER matches (logical OR)!</text>
+  <rect x="580" y="284" width="524" height="286" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="600" y="312" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#065f46">Cron vs systemd Timers vs CI Schedules</text>
+  <rect x="600" y="330" width="484" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="614" y="354" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">systemd Timers (.timer + .service)</text>
+  <text x="614" y="374" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Built-in dependency ordering (After=network-online.target)</text>
+  <text x="614" y="391" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Centralized journalctl -u job.service logging &amp; resource limits</text>
+  <text x="614" y="408" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Supports Persistent=true (catch up missed runs after downtime)</text>
+  <rect x="600" y="450" width="484" height="102" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="614" y="474" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Production Automation Rules</text>
+  <text x="614" y="494" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Verify host timezone (timedatectl) — UTC strongly recommended.</text>
+  <text x="614" y="511" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Make scripts idempotent and alert on non-zero exit codes.</text>
+  <text x="614" y="528" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">- Inspect cron logs: grep CRON /var/log/syslog or journalctl -u cron/crond</text>
+  <text x="570.0" y="602" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#475569">Inspect user crontabs: crontab -l  |  System cron: /etc/crontab &amp; /etc/cron.d/  |  Timers: systemctl list-timers</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 640" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Command Selection Matrix &amp; High-Risk Operation Warning Map</title>
+  <desc id="desc">Task-based Linux command category reference paired with explicit safety tiers for destructive and privileged commands.</desc>
+  <defs><marker id="arr-334155" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker><marker id="arr-1d4ed8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/></marker><marker id="arr-059669" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/></marker><marker id="arr-d97706" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/></marker><marker id="arr-6d28d9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6d28d9"/></marker><marker id="arr-64748b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/></marker><marker id="arr-0f172a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/></marker></defs>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <text x="570.0" y="38" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Module 18: Command Categories, Selection Guide &amp; Risk Warning Map</text>
+  <text x="570.0" y="62" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#475569">Select commands by operational task and verify risk tier before execution</text>
+  <rect x="40" y="92" width="520" height="108" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="54" y="116" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Identity &amp; System</text>
+  <text x="54" y="136" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">uname -a  |  cat /etc/os-release</text>
+  <text x="54" y="153" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">id  |  getent passwd  |  sudo -l</text>
+  <rect x="364" y="104" width="180" height="26" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="454.0" y="121.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[SAFE / AUDIT]</text>
+  <rect x="580" y="92" width="520" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="594" y="116" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Files &amp; Text</text>
+  <text x="594" y="136" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">find PATH -name  |  grep -rn</text>
+  <text x="594" y="153" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">awk  |  sed  |  sort | uniq -c</text>
+  <rect x="904" y="104" width="180" height="26" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+  <text x="994.0" y="121.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[SAFE READ-ONLY]</text>
+  <rect x="40" y="216" width="520" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="54" y="240" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Storage &amp; Mounts</text>
+  <text x="54" y="260" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">df -hT  |  df -i  |  du -xhd1</text>
+  <text x="54" y="277" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">lsblk -f  |  findmnt  |  stat</text>
+  <rect x="364" y="228" width="180" height="26" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+  <text x="454.0" y="245.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[SAFE READ-ONLY]</text>
+  <rect x="580" y="216" width="520" height="108" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="594" y="240" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Processes &amp; Perf</text>
+  <text x="594" y="260" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">ps -ef  |  top  |  uptime</text>
+  <text x="594" y="277" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">free -h  |  vmstat 1  |  iostat -xz</text>
+  <rect x="904" y="228" width="180" height="26" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="994.0" y="245.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[SAFE OBSERVE]</text>
+  <rect x="40" y="340" width="520" height="108" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="54" y="364" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Network &amp; DNS</text>
+  <text x="54" y="384" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">ip addr  |  ip route  |  ss -tulpn</text>
+  <text x="54" y="401" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">getent hosts  |  dig  |  curl -Iv</text>
+  <rect x="364" y="352" width="180" height="26" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+  <text x="454.0" y="369.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[SAFE OBSERVE]</text>
+  <rect x="580" y="340" width="520" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="594" y="364" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Services &amp; Logs</text>
+  <text x="594" y="384" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">systemctl status  |  --failed</text>
+  <text x="594" y="401" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">journalctl -u UNIT -n 100 -b</text>
+  <rect x="904" y="352" width="180" height="26" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="994.0" y="369.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[sudo for system logs]</text>
+  <rect x="40" y="464" width="520" height="108" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="54" y="488" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Automation &amp; Docker</text>
+  <text x="54" y="508" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">crontab -l  |  bash -n script.sh</text>
+  <text x="54" y="525" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">docker ps -a  |  logs  |  inspect</text>
+  <rect x="364" y="476" width="180" height="26" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+  <text x="454.0" y="493.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">[CHECK ENV &amp; SCOPE]</text>
+  <rect x="580" y="464" width="520" height="108" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="594" y="488" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#991b1b">HIGH-RISK / DESTRUCTIVE</text>
+  <text x="594" y="508" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">rm -rf | mkfs | dd | fdisk/parted</text>
+  <text x="594" y="525" text-anchor="start" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace" font-size="12" fill="#1e293b">chmod -R | chown -R | iptables -F | disable</text>
+  <rect x="904" y="476" width="180" height="26" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="994.0" y="493.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">[ISOLATE &amp; VERIFY!]</text>
+  <text x="570.0" y="622" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#475569">Pre-execution check: man COMMAND -&gt; confirm exact path &amp; host -&gt; check sudo requirement -&gt; prepare rollback plan.</text>
+</svg>

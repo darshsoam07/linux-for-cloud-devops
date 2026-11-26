@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Linux Ecosystem, Kernel &amp; User Space</title>
+  <desc id="desc">Architecture of Linux separating user space, GNU utilities, system call ABI, kernel subsystems, hardware, and distribution ecosystems.</desc>
+  <defs><marker id="arr-334155" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker><marker id="arr-1d4ed8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1d4ed8"/></marker><marker id="arr-059669" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/></marker><marker id="arr-d97706" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/></marker><marker id="arr-6d28d9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6d28d9"/></marker><marker id="arr-64748b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/></marker><marker id="arr-0f172a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f172a"/></marker></defs>
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <text x="550.0" y="38" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Module 01: Linux Ecosystem, Kernel &amp; User Space</text>
+  <text x="550.0" y="62" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#475569">Distributions combine the Linux kernel with GNU/POSIX userland, package managers, init systems, and applications</text>
+  <rect x="36" y="86" width="620" height="498" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="114" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Execution Privilege &amp; Architecture Layers</text>
+  <rect x="56" y="130" width="580" height="152" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="72" y="154" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">USER SPACE (Unprivileged Ring / Standard CPU Mode)</text>
+  <rect x="72" y="166" width="172" height="100" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="158.0" y="190" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Applications &amp; Cloud</text>
+  <text x="158.0" y="210" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">nginx, docker, python</text>
+  <text x="158.0" y="227" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">CI/CD build runners</text>
+  <text x="158.0" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">App scripts</text>
+  <rect x="260" y="166" width="172" height="100" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="346.0" y="190" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Shell &amp; GNU Tools</text>
+  <text x="346.0" y="210" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">bash / sh, coreutils</text>
+  <text x="346.0" y="227" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">ls, grep, awk, find</text>
+  <text x="346.0" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Interprets commands</text>
+  <rect x="448" y="166" width="172" height="100" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="534.0" y="190" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">C Library (glibc/musl)</text>
+  <text x="534.0" y="210" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Wraps syscalls</text>
+  <text x="534.0" y="227" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">open(), read(), fork()</text>
+  <text x="534.0" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">DNS / NSS stubs</text>
+  <rect x="56" y="296" width="580" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="346" y="323" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400e">SYSTEM CALL ABI BOUNDARY  (Controlled trap from user mode to kernel mode)</text>
+  <line x1="346" y1="282" x2="346" y2="296" stroke="#d97706" stroke-width="2" marker-end="url(#arr-d97706)"/>
+  <line x1="346" y1="340" x2="346" y2="356" stroke="#d97706" stroke-width="2" marker-end="url(#arr-d97706)"/>
+  <rect x="56" y="358" width="580" height="146" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="72" y="382" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#065f46">KERNEL SPACE (Privileged Ring — Linux Kernel)</text>
+  <rect x="72" y="394" width="130" height="96" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="137.0" y="418" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Scheduler</text>
+  <text x="137.0" y="438" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">CPU time slices</text>
+  <text x="137.0" y="455" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">PIDs &amp; threads</text>
+  <rect x="212" y="394" width="130" height="96" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="277.0" y="418" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Memory Mgmt</text>
+  <text x="277.0" y="438" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Virtual memory</text>
+  <text x="277.0" y="455" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Page cache &amp; OOM</text>
+  <rect x="352" y="394" width="130" height="96" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="417.0" y="418" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">VFS &amp; Drivers</text>
+  <text x="417.0" y="438" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">ext4, xfs, overlay</text>
+  <text x="417.0" y="455" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Block &amp; NVMe</text>
+  <rect x="492" y="394" width="130" height="96" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="557.0" y="418" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Net &amp; Isolation</text>
+  <text x="557.0" y="438" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">TCP/IP, sockets</text>
+  <text x="557.0" y="455" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Namespaces, cgroups</text>
+  <line x1="346" y1="504" x2="346" y2="520" stroke="#64748b" stroke-width="2" marker-end="url(#arr-64748b)"/>
+  <rect x="56" y="522" width="580" height="46" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="346" y="550" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">HARDWARE / VIRTUALIZED CLOUD VM (CPU, RAM, EBS/NVMe Disks, NICs)</text>
+  <rect x="676" y="86" width="388" height="498" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="696" y="114" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Distribution Families (Shared Kernel Idea)</text>
+  <rect x="696" y="134" width="348" height="128" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="710" y="158" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Debian / Ubuntu Family</text>
+  <text x="710" y="178" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Packages: .deb  (apt / dpkg)</text>
+  <text x="710" y="195" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Firewall: ufw / nftables | MAC: AppArmor</text>
+  <text x="710" y="212" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Net config: /etc/netplan | Common Cloud AMIs</text>
+  <rect x="696" y="276" width="348" height="128" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="710" y="300" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">RHEL / Rocky / AlmaLinux Family</text>
+  <text x="710" y="320" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Packages: .rpm  (dnf / rpm)</text>
+  <text x="710" y="337" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Firewall: firewalld / nftables | MAC: SELinux</text>
+  <text x="710" y="354" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Enterprise long-term lifecycle &amp; SELinux enforcing</text>
+  <rect x="696" y="418" width="348" height="148" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="710" y="442" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">SUSE &amp; Container-Minimal Distros</text>
+  <text x="710" y="462" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">openSUSE / SLES: .rpm (zypper)</text>
+  <text x="710" y="479" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Alpine Linux: musl libc + busybox + apk</text>
+  <text x="710" y="496" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">Why distros differ: package tools, paths, defaults,</text>
+  <text x="710" y="513" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#1e293b">not basic POSIX kernel syscalls.</text>
+  <text x="550.0" y="632" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" fill="#475569">Inspect locally: uname -a (kernel) | cat /etc/os-release (distribution) | echo &quot;$PATH&quot; (command search path)</text>
+</svg>

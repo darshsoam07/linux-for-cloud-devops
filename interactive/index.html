@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline interactive learning platform for Linux for Cloud and DevOps: 18-module roadmap, permission/ACL/umask calculator, boot/network/process/Docker explorers, troubleshooting trees, and quizzes.">
+  <title>Interactive Learning Platform | Linux for Cloud &amp; DevOps</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to interactive workspace</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Linux for Cloud &amp; DevOps</p>
+      <h1>Interactive Linux Engineering Lab</h1>
+      <p class="hero-sub">Explore kernel internals, permissions, networking, systemd, Bash, Cron, Docker, and SRE troubleshooting trees. Runs 100% offline in your browser with zero external services.</p>
+      <div class="hero-meta">
+        <span class="safety-pill">Browser Simulations Only — Never Executes Host Shell Commands</span>
+        <a class="hero-link" href="../README.md">Repository Home</a>
+        <a class="hero-link" href="../MODULE-MAP.md">18-Module Map</a>
+        <a class="hero-link" href="../LABS-INDEX.md">15 Hands-On Labs</a>
+        <a class="hero-link" href="../VISUAL-INDEX.md">Visual Index</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="progress-strip" aria-label="Learning progress tracker">
+    <div class="progress-bar-wrap">
+      <div class="progress-stats">
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="progressMeterFill"></div></div>
+        <strong id="progressText" aria-live="polite">Loading progress...</strong>
+        <span id="storageStatus" style="font-size:0.86rem;color:#475569;"></span>
+      </div>
+      <div>
+        <button type="button" class="btn btn-danger" id="resetBtn">Reset Progress</button>
+      </div>
+    </div>
+    <div id="resetConfirmBox" class="callout callout-warn" style="max-width:1200px;margin:0.75rem auto 0;" hidden>
+      <strong>Confirm Reset:</strong> Clear all locally saved module, lab, and quiz progress in this browser?
+      <div class="btn-group">
+        <button type="button" class="btn btn-danger" id="resetConfirmBtn">Yes, Reset Progress</button>
+        <button type="button" class="btn" id="resetCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tab-nav-wrap" aria-label="Interactive sections">
+    <div class="tablist" role="tablist" aria-label="Interactive learning modules">
+      <button type="button" role="tab" class="tab-btn" id="tab-roadmap" data-tab="roadmap" aria-controls="panel-roadmap" aria-selected="true">Roadmap &amp; Labs</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-fundamentals" data-tab="fundamentals" aria-controls="panel-fundamentals" aria-selected="false">Distros, Kernel &amp; CLI</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-boot" data-tab="boot" aria-controls="panel-boot" aria-selected="false">Boot Sequence</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-filesystem" data-tab="filesystem" aria-controls="panel-filesystem" aria-selected="false">Filesystem &amp; Paths</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-permissions" data-tab="permissions" aria-controls="panel-permissions" aria-selected="false">Permissions, umask &amp; ACL</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-processes" data-tab="processes" aria-controls="panel-processes" aria-selected="false">Processes &amp; Signals</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-networking" data-tab="networking" aria-controls="panel-networking" aria-selected="false">Network, DNS &amp; CIDR</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-services" data-tab="services" aria-controls="panel-services" aria-selected="false">systemd &amp; Logs</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-bash" data-tab="bash" aria-controls="panel-bash" aria-selected="false">Bash &amp; Pipes</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-cron" data-tab="cron" aria-controls="panel-cron" aria-selected="false">Cron Builder</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-security" data-tab="security" aria-controls="panel-security" aria-selected="false">Security &amp; SSH</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-docker" data-tab="docker" aria-controls="panel-docker" aria-selected="false">Docker Internals</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-troubleshooting" data-tab="troubleshooting" aria-controls="panel-troubleshooting" aria-selected="false">SRE Decision Trees</button>
+      <button type="button" role="tab" class="tab-btn" id="tab-quizzes" data-tab="quizzes" aria-controls="panel-quizzes" aria-selected="false">Quizzes</button>
+    </div>
+  </nav>
+
+  <main class="main-wrap" id="mainContent">
+    <!-- 1. ROADMAP & LABS -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-roadmap" data-panel="roadmap" aria-labelledby="tab-roadmap">
+      <div class="card">
+        <h2>18-Module Learning Roadmap</h2>
+        <p>Track completion locally as you study each module guide, practice in the matching simulator, and execute the corresponding isolated lab.</p>
+        <div class="roadmap-grid" id="roadmapModules"></div>
+      </div>
+      <div class="card">
+        <h2>15 Safe Hands-On Labs Checklist</h2>
+        <p>Run labs in WSL2, Ubuntu VM, VirtualBox, or disposable Docker containers — never run destructive exercises directly on production hosts.</p>
+        <div class="roadmap-grid" id="roadmapLabs"></div>
+      </div>
+    </section>
+
+    <!-- 2. FUNDAMENTALS: DISTRO, COMMAND ANATOMY, KERNEL VS USER SPACE -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-fundamentals" data-panel="fundamentals" aria-labelledby="tab-fundamentals" hidden>
+      <div class="two-col">
+        <div class="card">
+          <span class="sim-badge">Interactive Reference</span>
+          <h2>Linux Distribution Comparator</h2>
+          <label for="distroSelect">Select Distribution Family</label>
+          <select id="distroSelect">
+            <option value="ubuntu">Ubuntu Server / Debian</option>
+            <option value="rhel">RHEL / Rocky / AlmaLinux</option>
+            <option value="suse">SUSE / openSUSE</option>
+            <option value="alpine">Alpine Linux (Containers)</option>
+          </select>
+          <div id="distroOut" class="callout" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <span class="sim-badge">Interactive Breakdown</span>
+          <h2>Command Anatomy Explorer</h2>
+          <label for="cmdAnatomySelect">Select Command Pattern</label>
+          <select id="cmdAnatomySelect">
+            <option value="find_logs">sudo find /var/log -type f -name "*.log" 2&gt;/dev/null</option>
+            <option value="awk_pipe">awk '$9 &gt;= 500 {print $1}' access.log | sort | uniq -c | sort -rn</option>
+            <option value="chmod_sgid">chmod 2750 /srv/team-builds</option>
+          </select>
+          <div id="cmdAnatomyOut" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="sim-badge">Architecture Explorer</span>
+        <h2>Kernel vs User Space &amp; System Call Boundary</h2>
+        <div class="btn-group" id="kernelBtns" role="group" aria-label="Architecture layers"></div>
+        <div id="kernelOut" class="callout" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. BOOT SEQUENCE -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-boot" data-panel="boot" aria-labelledby="tab-boot" hidden>
+      <div class="card">
+        <span class="sim-badge">Simulated Boot Stepper</span>
+        <h2>Linux Boot Sequence &amp; Recovery Diagnostics</h2>
+        <p>Step from Firmware (BIOS/UEFI) through GRUB2, Kernel + <code>initramfs</code>, <code>systemd</code> PID 1, and Cloud <code>cloud-init</code>.</p>
+        <div class="btn-group" id="bootBtns" role="group" aria-label="Boot sequence stages"></div>
+        <div id="bootOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. FILESYSTEM & PATHS -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-filesystem" data-panel="filesystem" aria-labelledby="tab-filesystem" hidden>
+      <div class="card">
+        <span class="sim-badge">Interactive FHS Map</span>
+        <h2>Linux Filesystem Hierarchy (FHS) Explorer</h2>
+        <div class="btn-group" id="fhsBtns" role="group" aria-label="Filesystem directories"></div>
+        <div id="fhsOut" class="callout" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <span class="sim-badge">Interactive Exercise</span>
+        <h2>Absolute vs Relative Path Resolver</h2>
+        <div class="two-col">
+          <div>
+            <label for="pathCwd">Current Working Directory (<code>$PWD</code>)</label>
+            <select id="pathCwd">
+              <option value="/var/log">/var/log</option>
+              <option value="/home/ubuntu/app">/home/ubuntu/app</option>
+              <option value="/etc/nginx/conf.d">/etc/nginx/conf.d</option>
+              <option value="/">/</option>
+            </select>
+          </div>
+          <div>
+            <label for="pathTarget">Target Path Expression</label>
+            <input type="text" id="pathTarget" value="../www/html">
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn" data-path-preset="../etc/ssh/sshd_config">../etc/ssh/sshd_config</button>
+          <button type="button" class="btn" data-path-preset="./app.log">./app.log</button>
+          <button type="button" class="btn" data-path-preset="~/notes.txt">~/notes.txt</button>
+          <button type="button" class="btn" data-path-preset="/proc/meminfo">/proc/meminfo</button>
+        </div>
+        <div id="pathResOut" class="callout" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. PERMISSIONS, SPECIAL BITS, UMASK & ACL -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-permissions" data-panel="permissions" aria-labelledby="tab-permissions" hidden>
+      <div class="card">
+        <span class="sim-badge">Verified Calculator</span>
+        <h2>Permission, Special Bits &amp; <code>ls -l</code> Mode Calculator</h2>
+        <div class="three-col" id="permGrid"></div>
+        <div class="two-col" style="margin-top:0.9rem;">
+          <div class="card" style="background:var(--surface-alt);">
+            <h3 style="margin-top:0;">Special Mode Bits &amp; Object Type</h3>
+            <label class="inline-label"><input type="checkbox" id="permSuid"> SUID (<code>4000</code>, <code>u+s</code>)</label>
+            <label class="inline-label"><input type="checkbox" id="permSgid"> SGID (<code>2000</code>, <code>g+s</code>)</label>
+            <label class="inline-label"><input type="checkbox" id="permSticky"> Sticky Bit (<code>1000</code>, <code>+t</code>)</label>
+            <label class="inline-label"><input type="checkbox" id="permIsDir"> Target is a Directory (<code>d</code>)</label>
+          </div>
+          <div class="card" style="background:var(--surface-alt);">
+            <label for="permOctalInput">Enter 3- or 4-digit Octal Mode (<code>0000</code>–<code>7777</code>)</label>
+            <input type="text" id="permOctalInput" value="0754" maxlength="4">
+            <div class="btn-group">
+              <button type="button" class="btn" data-octal-preset="754">754</button>
+              <button type="button" class="btn" data-octal-preset="755">755</button>
+              <button type="button" class="btn" data-octal-preset="644">644</button>
+              <button type="button" class="btn" data-octal-preset="600">600</button>
+              <button type="button" class="btn" data-octal-preset="2770">2770 (SGID dir)</button>
+              <button type="button" class="btn" data-octal-preset="1777">1777 (/tmp)</button>
+              <button type="button" class="btn" data-octal-preset="4755">4755 (SUID)</button>
+            </div>
+          </div>
+        </div>
+        <div class="perm-output" aria-live="polite">
+          <div><span>3-Digit Octal</span><strong id="permOctalOut">754</strong></div>
+          <div><span>4-Digit Octal</span><strong id="permOctal4Out">0754</strong></div>
+          <div><span>9-Char Symbolic</span><strong id="permSym9Out">rwxr-xr--</strong></div>
+          <div><span><code>ls -l</code> Mode</span><strong id="permLs10Out">-rwxr-xr--</strong></div>
+        </div>
+        <div id="permWarnings" aria-live="polite"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3><code>umask</code> Default Creation Mode Calculator</h3>
+          <label for="umaskInput">Process <code>umask</code> (e.g., <code>0022</code>, <code>0027</code>, <code>0077</code>)</label>
+          <input type="text" id="umaskInput" value="0022" maxlength="4">
+          <div id="umaskOut" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <h3>Simplified Kernel DAC &amp; ACL Mask Evaluator</h3>
+          <p style="font-size:0.9rem;color:#475569;">Educational model showing first-match kernel DAC precedence and single named-user ACL mask intersection (not a complete multi-ACE POSIX evaluator).</p>
+          <div class="two-col">
+            <div>
+              <label for="aclActor">Acting User</label>
+              <select id="aclActor">
+                <option value="owner">File Owner (UID matches)</option>
+                <option value="acl_user">Named ACL User (bob)</option>
+                <option value="group">Owning Group Member</option>
+                <option value="other">Other User</option>
+                <option value="root">root (UID 0)</option>
+              </select>
+            </div>
+            <div>
+              <label for="aclNeedBit">Requested Operation</label>
+              <select id="aclNeedBit">
+                <option value="r">Read (r)</option>
+                <option value="w">Write (w)</option>
+                <option value="x">Execute / Traverse (x)</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-label"><input type="checkbox" id="aclEnable"> Enable Named ACL Entry &amp; ACL Mask</label>
+          <div class="two-col">
+            <div>
+              <label for="aclUserPerm">ACL <code>user:bob</code></label>
+              <select id="aclUserPerm">
+                <option value="rwx">rwx</option>
+                <option value="r-x">r-x</option>
+                <option value="rw-">rw-</option>
+                <option value="r--">r--</option>
+              </select>
+            </div>
+            <div>
+              <label for="aclMaskPerm">ACL <code>mask::</code></label>
+              <select id="aclMaskPerm">
+                <option value="r-x">r-x</option>
+                <option value="rwx">rwx</option>
+                <option value="r--">r--</option>
+                <option value="---">---</option>
+              </select>
+            </div>
+          </div>
+          <div id="aclDecisionOut" class="callout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROCESSES & SIGNALS -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-processes" data-panel="processes" aria-labelledby="tab-processes" hidden>
+      <div class="card">
+        <span class="sim-badge">Simulated Output — No Host Processes Modified</span>
+        <h2>Process States (<code>R/S/D/T/Z</code>) &amp; Signal Simulator</h2>
+        <label for="procTarget">Select Simulated Process</label>
+        <select id="procTarget">
+          <option value="nginx">PID 1420 — nginx worker (STAT=Ss)</option>
+          <option value="dstate">PID 2218 — backup I/O task (STAT=D uninterruptible NFS)</option>
+          <option value="zombie">PID 2994 — worker child (STAT=Z &lt;defunct&gt;, PPID 1980)</option>
+          <option value="container_sh">PID 1 — container /bin/sh -c app (Shell-form entrypoint)</option>
+        </select>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" data-proc-sig="SIGTERM">Send SIGTERM (15)</button>
+          <button type="button" class="btn btn-danger" data-proc-sig="SIGKILL">Send SIGKILL (9)</button>
+          <button type="button" class="btn" data-proc-sig="SIGHUP">Send SIGHUP (1)</button>
+        </div>
+        <div id="procOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 7. NETWORKING, DNS & CIDR -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-networking" data-panel="networking" aria-labelledby="tab-networking" hidden>
+      <div class="card">
+        <span class="sim-badge">Interactive Layer Explorer</span>
+        <h2>DNS, Routing, Firewall &amp; TCP Handshake Ladder</h2>
+        <div class="btn-group" id="netBtns" role="group" aria-label="Network request layers"></div>
+        <div id="netOut" class="callout" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <span class="sim-badge">Verified Calculator</span>
+        <h2>IPv4 CIDR Subnet &amp; AWS VPC Capacity Calculator</h2>
+        <label for="cidrInput">Enter IPv4 CIDR (e.g., <code>10.0.1.42/26</code> or <code>192.168.10.0/24</code>)</label>
+        <input type="text" id="cidrInput" value="10.0.1.42/26">
+        <div id="cidrOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 8. SYSTEMD & LOGS -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-services" data-panel="services" aria-labelledby="tab-services" hidden>
+      <div class="card">
+        <span class="sim-badge">Simulated systemd Unit &amp; journald</span>
+        <h2><code>systemctl start</code> vs <code>enable</code> &amp; <code>journalctl</code> Simulator</h2>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" data-svc-act="start">systemctl start nginx</button>
+          <button type="button" class="btn" data-svc-act="stop">systemctl stop nginx</button>
+          <button type="button" class="btn" data-svc-act="enable">systemctl enable nginx</button>
+          <button type="button" class="btn btn-danger" data-svc-act="disable">systemctl disable nginx</button>
+          <button type="button" class="btn btn-primary" data-svc-act="enable-now">systemctl enable --now nginx</button>
+        </div>
+        <label for="journalFilter">Filter Simulated Journal Severity</label>
+        <select id="journalFilter">
+          <option value="all">All messages (journalctl -u nginx)</option>
+          <option value="err">Errors only (journalctl -u nginx -p err)</option>
+        </select>
+        <div id="svcOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 9. BASH & PIPELINES -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-bash" data-panel="bash" aria-labelledby="tab-bash" hidden>
+      <div class="card">
+        <span class="sim-badge">Simulated Bash Behavior</span>
+        <h2>Bash Quoting, Redirection &amp; <code>pipefail</code> Lab</h2>
+        <label for="bashScenario">Select Bash Execution Case</label>
+        <select id="bashScenario">
+          <option value="quote_double">Double Quotes ("$file") with spaces in filename</option>
+          <option value="quote_unquoted">Unquoted ($file) word-splitting bug</option>
+          <option value="quote_single">Single Quotes ('$file') literal text</option>
+          <option value="pipe_no">Pipeline without pipefail (false | true)</option>
+          <option value="pipe_yes">Pipeline WITH set -o pipefail</option>
+          <option value="redir_order">Redirection order: &gt; file 2&gt;&amp;1 vs 2&gt;&amp;1 &gt; file</option>
+        </select>
+        <pre class="terminal" id="bashOut" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <!-- 10. CRON BUILDER -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-cron" data-panel="cron" aria-labelledby="tab-cron" hidden>
+      <div class="card">
+        <span class="sim-badge">Verified Cron Parser</span>
+        <h2>5-Field Cron Schedule Builder &amp; Safety Checker</h2>
+        <div class="btn-group">
+          <button type="button" class="btn" data-cron-preset="*/5 * * * *">Every 5 mins</button>
+          <button type="button" class="btn" data-cron-preset="0 2 * * *">Daily 02:00</button>
+          <button type="button" class="btn" data-cron-preset="30 4 * * 1-5">Weekdays 04:30</button>
+          <button type="button" class="btn" data-cron-preset="0 3 15 * 5">DoM + DoW OR Pitfall</button>
+        </div>
+        <div class="three-col">
+          <div><label for="cronMin">Minute (0–59)</label><input type="text" id="cronMin" value="*/5"></div>
+          <div><label for="cronHr">Hour (0–23)</label><input type="text" id="cronHr" value="*"></div>
+          <div><label for="cronDom">Day of Month (1–31)</label><input type="text" id="cronDom" value="*"></div>
+          <div><label for="cronMon">Month (1–12)</label><input type="text" id="cronMon" value="*"></div>
+          <div><label for="cronDow">Day of Week (0–7)</label><input type="text" id="cronDow" value="*"></div>
+          <div><label for="cronCmd">Absolute Command</label><input type="text" id="cronCmd" value="/usr/local/bin/health-check.sh"></div>
+        </div>
+        <div id="cronOut" aria-live="polite" style="margin-top:0.9rem;"></div>
+      </div>
+    </section>
+
+    <!-- 11. SECURITY & SSH -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-security" data-panel="security" aria-labelledby="tab-security" hidden>
+      <div class="card">
+        <span class="sim-badge">Interactive Security Reasoning</span>
+        <h2>Cloud SG, Host Firewall, SSH Key &amp; MAC Layer Evaluator</h2>
+        <div class="two-col">
+          <div>
+            <label for="secSg">1. Cloud Security Group (TCP 22 / 443)</label>
+            <select id="secSg">
+              <option value="allow">Allows source CIDR on target port</option>
+              <option value="deny">Missing inbound rule (Denied at VPC)</option>
+            </select>
+          </div>
+          <div>
+            <label for="secFw">2. Host Firewall (<code>ufw</code> / <code>firewalld</code> / <code>nftables</code>)</label>
+            <select id="secFw">
+              <option value="allow">Allows port on interface</option>
+              <option value="deny">Default incoming DROP blocks port</option>
+            </select>
+          </div>
+          <div>
+            <label for="secKeyPerm">3. SSH Private Key Permissions</label>
+            <select id="secKeyPerm">
+              <option value="600">0600 (rw------- Owner only)</option>
+              <option value="644">0644 (rw-r--r-- Group/Others readable)</option>
+            </select>
+          </div>
+          <div>
+            <label for="secMac">4. Kernel MAC (SELinux / AppArmor)</label>
+            <select id="secMac">
+              <option value="ok">Context/profile matches service path</option>
+              <option value="deny">Wrong label (e.g., var_t instead of httpd_sys_content_t)</option>
+            </select>
+          </div>
+        </div>
+        <div id="secOut" class="callout" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 12. DOCKER INTERNALS -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-docker" data-panel="docker" aria-labelledby="tab-docker" hidden>
+      <div class="card">
+        <span class="sim-badge">Architecture Reference</span>
+        <h2>Linux Container Primitives &amp; Mount Comparison</h2>
+        <ul>
+          <li><strong>Namespaces (Isolation):</strong> <code>pid</code> (process view), <code>net</code> (<code>veth</code> + <code>docker0</code> IP/ports), <code>mnt</code> (rootfs), <code>uts</code>, <code>ipc</code>, <code>user</code>.</li>
+          <li><strong>cgroups v1/v2 (Resource Limits):</strong> Enforces CPU quota, <code>memory.max</code> (triggers OOM Exit <code>137</code>), and <code>pids.max</code>.</li>
+          <li><strong><code>overlay2</code> (Storage):</strong> Immutable shared image layers (<code>lowerdir</code>) + ephemeral container writable layer (<code>upperdir</code>).</li>
+        </ul>
+        <label for="dockerMountType">Compare Container Storage Mount Options</label>
+        <select id="dockerMountType">
+          <option value="volume">Named Volume (-v data:/var/lib/data)</option>
+          <option value="bind">Bind Mount (-v /host/dir:/app/dir)</option>
+          <option value="tmpfs">tmpfs Mount (--tmpfs /run/secrets)</option>
+        </select>
+        <div id="dockerMountOut" class="callout" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 13. SRE DIAGNOSTIC DECISION TREES -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-troubleshooting" data-panel="troubleshooting" aria-labelledby="tab-troubleshooting" hidden>
+      <div class="card">
+        <span class="sim-badge">Guided SRE Triage</span>
+        <h2>Interactive Diagnostic Decision Trees</h2>
+        <label for="treeSelect">Select Production Failure Symptom</label>
+        <select id="treeSelect">
+          <option value="cpu">High CPU / High Load Average</option>
+          <option value="memory">Memory Exhaustion / OOM Kill</option>
+          <option value="disk">Disk Full / Inodes / Deleted-Open Files</option>
+          <option value="dns">DNS &amp; Connectivity Failure</option>
+          <option value="service">Failed systemd Service</option>
+        </select>
+        <div id="treeOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 14. QUIZZES -->
+    <section role="tabpanel" class="tab-panel panel-grid" id="panel-quizzes" data-panel="quizzes" aria-labelledby="tab-quizzes" hidden>
+      <div class="card">
+        <h2>Knowledge Assessments &amp; Interview Quizzes</h2>
+        <p>Filter by category or module, select your answers, and click <strong>Check Quiz Answers</strong> to view detailed explanations for right and wrong options.</p>
+        <div class="two-col" style="margin-bottom:1rem;">
+          <div>
+            <label for="quizCatFilter">Filter by Question Category</label>
+            <select id="quizCatFilter">
+              <option value="all">All Categories</option>
+              <option value="Fundamental Knowledge">Fundamental Knowledge</option>
+              <option value="Command Recognition">Command Recognition</option>
+              <option value="Output Interpretation">Output Interpretation</option>
+              <option value="Scenario-Based Problem Solving">Scenario-Based Problem Solving</option>
+              <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+              <option value="Troubleshooting">Troubleshooting</option>
+            </select>
+          </div>
+          <div>
+            <label for="quizModFilter">Filter by Module</label>
+            <select id="quizModFilter">
+              <option value="all">All Modules</option>
+              <option value="01">Module 01 — Fundamentals</option>
+              <option value="02">Module 02 — Architecture &amp; Boot</option>
+              <option value="03">Module 03 — Filesystem &amp; FHS</option>
+              <option value="04">Module 04 — Commands &amp; Text</option>
+              <option value="06">Module 06 — Permissions &amp; ACL</option>
+              <option value="07">Module 07 — Users &amp; Groups</option>
+              <option value="08">Module 08 — Process Management</option>
+              <option value="09">Module 09 — Memory &amp; CPU</option>
+              <option value="10">Module 10 — Networking &amp; DNS</option>
+              <option value="11">Module 11 — Services &amp; Logs</option>
+              <option value="12">Module 12 — Bash Scripting</option>
+              <option value="13">Module 13 — Cron &amp; Automation</option>
+              <option value="14">Module 14 — Security</option>
+              <option value="15">Module 15 — Docker Containers</option>
+              <option value="16">Module 16 — Troubleshooting</option>
+            </select>
+          </div>
+        </div>
+        <div id="quizList"></div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="gradeQuizBtn">Check Quiz Answers</button>
+        </div>
+        <div id="quizSummary" aria-live="polite" style="margin-top:0.85rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>Linux for Cloud &amp; DevOps</strong> — Local, offline-first interactive companion. Progress is stored strictly in your browser's <code>localStorage</code> with zero external APIs or tracking.</p>
+      <p><a href="../README.md">Repository README</a> · <a href="../MODULE-MAP.md">Module Map</a> · <a href="../LABS-INDEX.md">Labs Index</a> · <a href="../17-Linux-Interview-Questions/README.md">Interview Q&amp;A</a> · <a href="../18-Linux-Command-Cheat-Sheet/README.md">Cheat Sheet</a></p>
+    </div>
+  </footer>
+
+  <script defer src="js/progress.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="components/fundamentals.js"></script>
+  <script defer src="components/permissions.js"></script>
+  <script defer src="simulations/ops-simulators.js"></script>
+  <script defer src="quizzes/quizzes.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
